@@ -8,6 +8,8 @@ namespace ajgre_technical_interview.Services
 
         Task<SanctionedEntity> GetSanctionedEntityByIdAsync(Guid id);
 
+        Task<SanctionedEntity?> GetSanctionedEntityByNameAndDomicileAsync(string name, string domicile);
+
         Task<SanctionedEntity> CreateSanctionedEntityAsync(SanctionedEntity sanctionedEntity);
     }
 }
