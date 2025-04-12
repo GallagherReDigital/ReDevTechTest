@@ -14,4 +14,8 @@ export class SanctionedEntitiesComponent {
       this.entities = entities;
     });
   }
+
+  entityAdded(entity: SanctionedEntity) {
+    this.entities.push(entity);
+  }
 }
