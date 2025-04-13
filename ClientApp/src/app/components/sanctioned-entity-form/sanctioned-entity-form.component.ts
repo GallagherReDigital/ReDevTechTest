@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, ViewChild, ElementRef } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { SanctionedEntity } from '../../models/sanctioned-entity';
 import { SanctionedEntitiesService } from '../../services/sanctioned-entities.service';
@@ -12,6 +12,8 @@ export class SanctionedEntityForm {
   @Input() entities: SanctionedEntity[] = [];
 
   @Output() newEntityAdded = new EventEmitter<SanctionedEntity>();
+
+  @ViewChild('modalClose') modalClose!: ElementRef<HTMLButtonElement>;
 
   public sanctionedEntitiesService = inject(SanctionedEntitiesService);
 
@@ -45,6 +47,7 @@ export class SanctionedEntityForm {
       this.sanctionedEntitiesService.addSanctionedEntity(this.newEntity);
       this.newEntityAdded.emit(this.newEntity);
       this.entityForm.reset();
+      this.modalClose.nativeElement.click();
     }
   }
 }
