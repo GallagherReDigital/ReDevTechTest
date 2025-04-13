@@ -1,31 +1,33 @@
-import { Component, Input, Output, EventEmitter, inject, ViewChild, ElementRef } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { Component, Input, Output, EventEmitter, inject, ViewChild, ElementRef, OnDestroy } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { SanctionedEntity } from '../../models/sanctioned-entity';
 import { SanctionedEntitiesService } from '../../services/sanctioned-entities.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'sanctioned-entity-form',
   templateUrl: './sanctioned-entity-form.component.html',
   styleUrls: ['./sanctioned-entity-form.component.css']
 })
-export class SanctionedEntityForm {
+export class SanctionedEntityForm implements OnDestroy {
   @Input() entities: SanctionedEntity[] = [];
 
   @Output() newEntityAdded = new EventEmitter<SanctionedEntity>();
 
   @ViewChild('modalClose') modalClose!: ElementRef<HTMLButtonElement>;
 
+  public subscription: Subscription | undefined;
+
   public sanctionedEntitiesService = inject(SanctionedEntitiesService);
 
   public acceptedLabel: string = 'Rejected';
 
   public formBuilder = inject(FormBuilder);
-  public newEntity = new SanctionedEntity();
   public entityForm = this.formBuilder.group({
-    id:[''],
-    name: ['', Validators.required],
-    domicile: ['', Validators.required],
-    accepted: [false]
+    id: new FormControl<string>(''),
+    name: new FormControl<string>('', Validators.required),
+    domicile: new FormControl<string>('', Validators.required),
+    accepted: new FormControl<boolean>(false, Validators.required)
   });
 
   acceptedChange(e: any) {
@@ -43,11 +45,22 @@ export class SanctionedEntityForm {
 
   save() {
     if (!this.entityForm.invalid && !this.isNameAndDomicileTaken()) {
-      this.newEntity = Object.assign(this.entityForm.value);
-      this.sanctionedEntitiesService.addSanctionedEntity(this.newEntity);
-      this.newEntityAdded.emit(this.newEntity);
-      this.entityForm.reset();
-      this.modalClose.nativeElement.click();
+      const newEntity = Object.assign(this.entityForm.value);
+      this.subscription = this.sanctionedEntitiesService.addSanctionedEntity(newEntity)
+        .subscribe({
+          next: (value) => {
+            this.newEntityAdded.emit(value);
+            this.entityForm.reset();
+            this.modalClose.nativeElement.click();
+          },
+          error: (err) => {
+            console.log(err);
+          }
+        });
     }
+  }
+
+  ngOnDestroy() {
+    this.subscription?.unsubscribe();
   }
 }

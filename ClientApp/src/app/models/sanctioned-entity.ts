@@ -1,6 +1,6 @@
-export class SanctionedEntity {
-  id: string = '';
-  name: string = '';
-  domicile: string = '';
-  accepted: boolean = false;
+export interface SanctionedEntity {
+  id: string;
+  name: string;
+  domicile: string;
+  accepted: boolean;
 }
