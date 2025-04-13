@@ -27,6 +27,12 @@ namespace ajgre_technical_interview.Services
             return await Task.FromResult(SanctionedEntities.First(e => e.Id.Equals(id)));
         }
 
+        public async Task<SanctionedEntity?> GetSanctionedEntityByNameAndDomicileAsync(string name, string domicile)
+        {
+            return await Task.FromResult(SanctionedEntities.FirstOrDefault(e => e.Name == name &&
+                                                                                e.Domicile == domicile));
+        }
+
         public async Task<SanctionedEntity> CreateSanctionedEntityAsync(SanctionedEntity sanctionedEntity)
         {
             SanctionedEntities.Add(sanctionedEntity);
