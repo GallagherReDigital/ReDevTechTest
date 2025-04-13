@@ -2,8 +2,8 @@ import { Component, Input, Output, EventEmitter, inject, ViewChild, ElementRef, 
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { SanctionedEntity } from '../../models/sanctioned-entity';
 import { SanctionedEntitiesService } from '../../services/sanctioned-entities.service';
+import { ErrorToast } from '../error-toast/error-toast.component';
 import { Subscription } from 'rxjs';
-import { Toast } from 'bootstrap';
 
 @Component({
   selector: 'sanctioned-entity-form',
@@ -17,7 +17,7 @@ export class SanctionedEntityForm implements OnDestroy {
 
   @ViewChild('modalClose') modalClose!: ElementRef<HTMLButtonElement>;
 
-  @ViewChild('toastDiv', { static: true }) toastEl: any;
+  @ViewChild('errorToast') errorToast!: ErrorToast;
 
   public subscription: Subscription | undefined;
 
@@ -59,9 +59,7 @@ export class SanctionedEntityForm implements OnDestroy {
           },
           error: () => {
             this.errorText = 'Error adding sanctioned entity';
-            const toast = new Toast(this.toastEl.nativeElement, {});
-            console.log(toast);
-            toast.show();
+            this.errorToast.show();
           }
         });
     }

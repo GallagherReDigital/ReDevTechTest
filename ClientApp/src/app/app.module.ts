@@ -11,6 +11,7 @@ import { CounterComponent } from './components/counter/counter.component';
 import { SanctionedEntitiesComponent } from './components/sanctioned-entities/sanctioned-entities.component';
 import { JumbotronCounterComponent } from './components/jumbotron-counter/jumbotron-counter.component';
 import { SanctionedEntityForm } from './components/sanctioned-entity-form/sanctioned-entity-form.component';
+import { ErrorToast } from './components/error-toast/error-toast.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { SanctionedEntityForm } from './components/sanctioned-entity-form/sancti
     CounterComponent,
     SanctionedEntitiesComponent,
     JumbotronCounterComponent,
-    SanctionedEntityForm
+    SanctionedEntityForm,
+    ErrorToast
   ],
   imports: [
     BrowserModule.withServerTransition({ appId: 'ng-cli-universal' }),
