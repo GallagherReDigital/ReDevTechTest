@@ -9,7 +9,7 @@ builder.Services.AddCors(opt =>
 {
     opt.AddPolicy("CorsPolicy", policy =>
     {
-    policy.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4409", "https://localhost:4403");
+    policy.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4409", "https://localhost:4409");
     });
 });
         
@@ -17,7 +17,6 @@ builder.Services.AddCors(opt =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddCors();
 
 builder.Services.AddSingleton<ISanctionedEntityRepository, SanctionedEntityRepository>();
 
