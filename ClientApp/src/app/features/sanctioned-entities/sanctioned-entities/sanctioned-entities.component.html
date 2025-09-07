@@ -11,7 +11,7 @@
     </tr>
     </thead>
     <tbody>
-    <tr *ngFor="let entity of entities">
+    <tr *ngFor="let entity of entities; trackBy: trackByEntityId">
         <td>{{ entity.name }}</td>
         <td>{{ entity.domicile }}</td>
         <td *ngIf="entity.accepted" class="text-success">Accepted</td>
@@ -19,3 +19,5 @@
     </tr>
     </tbody>
 </table>
+<app-sanctioned-entity-form (entityAdded)="onEntityAdded($event)"></app-sanctioned-entity-form>
+
