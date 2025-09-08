@@ -1,11 +1,24 @@
-using ajgre_technical_interview.Services;
+
+using ajgre_technical_interview.Core.Interfaces;
+using ajgre_technical_interview.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+
+
+builder.Services.AddCors(opt =>
+{
+    opt.AddPolicy("CorsPolicy", policy =>
+    {
+    policy.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4409", "https://localhost:4409");
+    });
+});
+        
+
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
+builder.Services.AddSingleton<ISanctionedEntityRepository, SanctionedEntityRepository>();
 
 var app = builder.Build();
 
@@ -18,7 +31,11 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+
 app.UseRouting();
+
+app.UseCors("CorsPolicy");
 
 
 app.MapControllerRoute(
