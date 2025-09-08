@@ -1,4 +1,8 @@
-﻿using ajgre_technical_interview.Core.Entities;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using ajgre_technical_interview.Core.Entities;
 using ajgre_technical_interview.Core.Interfaces;
 
 namespace ajgre_technical_interview.Infrastructure.Data

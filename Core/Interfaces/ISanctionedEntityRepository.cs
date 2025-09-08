@@ -1,4 +1,7 @@
-﻿using ajgre_technical_interview.Core.Entities;
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using ajgre_technical_interview.Core.Entities;
 
 namespace ajgre_technical_interview.Core.Interfaces
 {
