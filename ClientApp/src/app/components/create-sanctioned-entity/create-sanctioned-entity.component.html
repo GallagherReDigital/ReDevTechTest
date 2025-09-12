@@ -1,0 +1,31 @@
+<h1 id="formLabel">Create a sanction</h1>
+
+<form class="row g-2 p-3" (ngSubmit)="save(form)" #form="ngForm">
+    <div class="col-md-6">
+        <label for="entityName" class="form-label">Name</label>
+        <input [(ngModel)]="newEntity.name" class="form-control" name="entityName" required
+            #entityName="ngModel" [class.is-invalid]="entityName.invalid && entityName.dirty">
+        
+            <div class="invalid-feedback">Please provide an entity name.</div>
+    </div>
+    <br>
+    <div class="col-md-6">
+        <label for="domicile" class="form-label">Domicile</label>
+        <input [(ngModel)]="newEntity.domicile" class="form-control" name="domicile" required
+            #domicile="ngModel" [class.is-invalid]="domicile.invalid && domicile.dirty">
+
+        <div class="invalid-feedback">Please provide a domicile.</div>
+    </div>
+    <br>
+    <div class="col-md-6 form-check form-switch">
+        <label for="entityStatus" class="form-label">Is Entity Accepted?</label>
+        <input [(ngModel)]="newEntity.accepted" type="checkbox" role="switch" name="entityStatus" class="form-control form-check-input"
+            #entityStatus="ngModel">
+    </div>
+    <br>
+    <div class="col-md-6">
+        <div *ngIf="serverError" class="alert alert-danger" role="alert">{{serverError}}</div>
+        
+        <button [disabled]="form.invalid" type="submit" class="btn btn-primary m-1">Submit</button>
+    </div>
+</form>

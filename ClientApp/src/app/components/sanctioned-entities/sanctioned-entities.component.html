@@ -1,6 +1,8 @@
 <h1 id="tableLabel">Sanctioned Entities</h1>
+<button class="btn btn-primary" [routerLink]="['/create-sanction-entity']">Create Sanction</button>
 
 <p *ngIf="!entities"><em>Loading...</em></p>
+
 
 <table class='table table-striped' aria-labelledby="tableLabel" *ngIf="entities">
     <thead>
