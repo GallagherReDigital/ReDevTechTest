@@ -19,4 +19,10 @@ export class SanctionedEntitiesService {
     const url = this.apiUrl + this.path;
     return this.http.get<SanctionedEntity[]>(url);
   }
+
+  public createNewEntity(newEntity: SanctionedEntity): Observable<boolean> {
+    const url = this.apiUrl + this.path;
+
+    return this.http.post<boolean>(url, newEntity);
+  }
 }

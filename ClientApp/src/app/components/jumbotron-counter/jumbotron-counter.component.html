@@ -1,4 +1,15 @@
 <div class="jumbotron text-center">
     <p>Current count:</p>
-    <p><strong>Please include the counter here</strong></p>
+    <p><strong>{{ counter$ | async}}</strong></p>
+
+    <!-- <p><strong>Please include the counter here</strong></p> -->
+     
+    <!-- 
+        NOTE: I have interpreted "Please include the counter here" as just including the counted number here,
+       but could've also been interpreted as include the whole component here in some form,
+       with maybe an input to turn off parts of the UI like the title in a more minimalist mode like below commented out
+       Wouldn't leave this comment here, would normally be a discussion on user story or during refinement meetings etc.
+       -->
+
+    <!-- <app-counter-component [minimalistMode]="true"></app-counter-component> -->
 </div>

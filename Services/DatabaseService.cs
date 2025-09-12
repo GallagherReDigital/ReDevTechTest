@@ -29,6 +29,16 @@ namespace ajgre_technical_interview.Services
 
         public async Task<SanctionedEntity> CreateSanctionedEntityAsync(SanctionedEntity sanctionedEntity)
         {
+            //Validate that there is not a sanctioned entity with the same name and domicile already.
+            //Would normally seperate this validation into a step in a service sitting between DB and the controller.
+            var newEntityIsValid = !SanctionedEntities.Any(x => x.Name == sanctionedEntity.Name 
+                                                                && x.Domicile == sanctionedEntity.Domicile);
+
+            if (!newEntityIsValid)
+            {
+                throw new Exception("A sanctioned entity with the same name and domicile already exists.");
+            }
+
             SanctionedEntities.Add(sanctionedEntity);
             return await Task.FromResult(sanctionedEntity);
         }
